@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: movie-intelligence-api
+    env: python
+    region: oregon
+    buildCommand: "cd backend && pip install -r requirements.txt"
+    startCommand: "cd backend && uvicorn main:app --host 0.0.0.0 --port $PORT"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.10.12
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_KEY
+        sync: false
+      - key: TMDB_API_KEY
+        sync: false
+      - key: PINECONE_API_KEY
+        sync: false
+      - key: PINECONE_ENV
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      # Note: For FIREBASE_CREDENTIALS_PATH, Render supports secret files. 
+      # You will upload service-account.json in the Render dashboard as a Secret File.
