@@ -1,6 +1,7 @@
 services:
   - type: web
     name: movie-intelligence-api
+    plan: free
     env: python
     region: oregon
     buildCommand: "cd backend && pip install -r requirements.txt"
